@@ -2,6 +2,7 @@
 
 import logging
 
+from django.contrib.auth.mixins import LoginRequiredMixin, PermissionRequiredMixin
 from django.http import HttpResponse
 from django.template.loader import render_to_string
 from django.views import View
@@ -159,8 +160,10 @@ class BookmarkLinkBulkDeleteView(generic.BulkDeleteView):
 #
 
 
-class WidgetRefreshView(View):
+class WidgetRefreshView(LoginRequiredMixin, PermissionRequiredMixin, View):
     """HTMX view that returns refreshed widget content for a given endpoint."""
+
+    permission_required = "netbox_custom_widget.view_customapiendpoint"
 
     def get(self, request, pk):
         try:

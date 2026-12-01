@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.8.2] - 2026-12-01
+
+### Security
+- Widget refresh endpoint (`/plugins/custom-widget/refresh/<pk>/`) was reachable without authentication, letting anonymous users trigger configured API calls and read their results. It now requires login plus `netbox_custom_widget.view_customapiendpoint`.
+
+### Changed
+- `min_version` bumped to 4.7.6.
+
 ## [0.8.1] - 2026-11-17
 
 ### Fixed
